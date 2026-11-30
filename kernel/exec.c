@@ -129,6 +129,16 @@ kexec(char *path, char **argv)
       last = s + 1;
   safestrcpy(p->name, last, sizeof(p->name));
 
+#ifdef SCHEDULER_MLFQ
+  // Ensure init and shell always run in Queue 1 (RR), even if respawned.
+  if (strncmp(p->name, "sh", 3) == 0 || strncmp(p->name, "init", 5) == 0) {
+    acquire(&p->lock);
+    p->queue = 1;
+    p->wait_time = 0;
+    release(&p->lock);
+  }
+#endif
+
   // Commit to the user image.
   oldpagetable = p->pagetable;
   p->pagetable = pagetable;

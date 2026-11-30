@@ -12,3 +12,8 @@
 #define FSSIZE      2000              // size of file system in blocks
 #define MAXPATH     128               // maximum file path name
 #define USERSTACK   1                 // user stack pages
+#define RR_QUANTUM  5                 // time quantum (ticks) for MLFQ Queue 1
+#define AGING_TICKS 800               // wait ticks before MLFQ aging promotion
+#define CFS_LATENCY 12                // CFS target scheduling period (ticks)
+#define CFS_MIN_GRAN 2                // CFS minimum time slice (ticks)
+#define CFS_SCALE   1000              // fixed-point scale factor for vruntime
