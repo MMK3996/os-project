@@ -27,7 +27,8 @@ main(int argc, char *argv[])
   }
   printf("setnice invalid argument checks passed.\n");
 #else
-  printf("=== cfstest (non-CFS scheduler; running same workload for comparison) ===\n");
+  printf(
+    "=== cfstest (non-CFS scheduler; running same workload for comparison) ===\n");
 #endif
 
   int t0 = uptime();
@@ -77,7 +78,8 @@ main(int argc, char *argv[])
 
   struct worker_res results[NWORKERS];
   for (int i = 0; i < NWORKERS; i++) {
-    if (read(pipes[i][0], &results[i], sizeof(results[i])) != sizeof(results[i])) {
+    if (read(pipes[i][0], &results[i], sizeof(results[i])) !=
+        sizeof(results[i])) {
       fprintf(2, "cfstest: read pipe failed\n");
       exit(1);
     }
@@ -94,8 +96,9 @@ main(int argc, char *argv[])
 
   if (results[1].count > 0) {
     uint64 ratio_x100 = (results[0].count * 100) / results[1].count;
-    printf("Ratio nice=0 / nice=5 = %lu.%lu%lu (expected ~3.06 on CFS CPUS=1, ~1.00 on RR)\n",
-           ratio_x100 / 100, (ratio_x100 / 10) % 10, ratio_x100 % 10);
+    printf(
+      "Ratio nice=0 / nice=5 = %lu.%lu%lu (expected ~3.06 on CFS CPUS=1, ~1.00 on RR)\n",
+      ratio_x100 / 100, (ratio_x100 / 10) % 10, ratio_x100 % 10);
   }
 
   (void)pids;

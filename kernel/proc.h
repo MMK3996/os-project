@@ -102,18 +102,18 @@ struct proc {
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
 #ifdef SCHEDULER_MLFQ
-  int queue;                   // Current MLFQ queue (1=RR, 2=SJF, 3=FCFS)
-  uint queue_time;             // Tick when process entered current queue
-  int wait_time;               // Ticks spent waiting in RUNNABLE state
-  int burst_time;              // Proposed burst time for Queue 2 (default 2)
-  int confidence;              // Confidence in burst_time [0..100] (default 50)
-  int quantum_ticks;           // Ticks consumed in current RR quantum
+  int queue;         // Current MLFQ queue (1=RR, 2=SJF, 3=FCFS)
+  uint queue_time;   // Tick when process entered current queue
+  int wait_time;     // Ticks spent waiting in RUNNABLE state
+  int burst_time;    // Proposed burst time for Queue 2 (default 2)
+  int confidence;    // Confidence in burst_time [0..100] (default 50)
+  int quantum_ticks; // Ticks consumed in current RR quantum
 #endif
 #ifdef SCHEDULER_CFS
-  int nice;                    // Nice value in [-20, 19] (default 0)
-  int weight;                  // Scheduling weight derived from nice
-  uint64 vruntime;             // Scaled virtual runtime (scale = CFS_SCALE)
-  int slice;                   // Time slice (ticks) assigned for current run
-  int cfs_ticks;               // Ticks consumed in current slice
+  int nice;        // Nice value in [-20, 19] (default 0)
+  int weight;      // Scheduling weight derived from nice
+  uint64 vruntime; // Scaled virtual runtime (scale = CFS_SCALE)
+  int slice;       // Time slice (ticks) assigned for current run
+  int cfs_ticks;   // Ticks consumed in current slice
 #endif
 };

@@ -41,9 +41,8 @@ print_snapshot(void)
   int n = getprocs(procs, NPROC);
   printf("PID\tPPID\tSTATE\tQUEUE\tWAIT\tBURST\tCONF\tNAME\n");
   for (int i = 0; i < n; i++) {
-    printf("%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n",
-           procs[i].pid, procs[i].ppid, procs[i].state,
-           procs[i].queue, procs[i].wait_time,
+    printf("%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n", procs[i].pid, procs[i].ppid,
+           procs[i].state, procs[i].queue, procs[i].wait_time,
            procs[i].burst_time, procs[i].confidence, procs[i].name);
   }
 }
@@ -53,7 +52,8 @@ int
 main(int argc, char *argv[])
 {
 #ifndef SCHEDULER_MLFQ
-  printf("mlfqtest: kernel not compiled with SCHEDULER=MLFQ; running ps only.\n");
+  printf(
+    "mlfqtest: kernel not compiled with SCHEDULER=MLFQ; running ps only.\n");
   run_ps();
   exit(0);
 #else

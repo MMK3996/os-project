@@ -6,12 +6,8 @@ static const char *
 state_name(int state)
 {
   static const char *states[] = {
-    [0] = "UNUSED",
-    [1] = "USED",
-    [2] = "SLEEPING",
-    [3] = "RUNNABLE",
-    [4] = "RUNNING",
-    [5] = "ZOMBIE",
+    [0] = "UNUSED",   [1] = "USED",    [2] = "SLEEPING",
+    [3] = "RUNNABLE", [4] = "RUNNING", [5] = "ZOMBIE",
   };
   if (state >= 0 && state < 6 && states[state])
     return states[state];

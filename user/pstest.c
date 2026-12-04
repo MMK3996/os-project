@@ -63,7 +63,8 @@ main(int argc, char *argv[])
   int n_all = getprocs(procs, NPROC);
   if (n_all <= 2 || n_all > NPROC)
     fail("getprocs(procs, NPROC) returned unexpected count");
-  printf("max > proc_count test passed (requested %d, got %d).\n", NPROC, n_all);
+  printf("max > proc_count test passed (requested %d, got %d).\n", NPROC,
+         n_all);
 
   // Verify init has ppid == 0 and all children appear with ppid == mypid.
   int found_init = 0;
