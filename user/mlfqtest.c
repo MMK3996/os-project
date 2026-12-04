@@ -84,9 +84,7 @@ main(int argc, char *argv[])
       exit(1);
     }
     if (bpid == 0) {
-      volatile uint64 dummy = 0;
       while (uptime() < aging_end) {
-        dummy++;
       }
       exit(0);
     }

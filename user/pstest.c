@@ -42,9 +42,7 @@ main(int argc, char *argv[])
       } else {
         // Busy work for ~30 ticks so ps sees RUNNABLE/RUNNING children.
         int start = uptime();
-        volatile int acc = 0;
         while (uptime() - start < 30) {
-          acc++;
         }
       }
       exit(0);
